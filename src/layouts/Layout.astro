@@ -29,29 +29,25 @@ const { title, description = "AI-native software development, consulting, and en
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+		<!-- Apply the theme before first paint. Only the toggle saves a choice. -->
+		<script is:inline>
+			(() => {
+				const query = window.matchMedia('(prefers-color-scheme: dark)');
+				const apply = () => {
+					let stored = null;
+					try {
+						stored = localStorage.getItem('theme');
+					} catch {}
+					const dark = stored ? stored === 'dark' : query.matches;
+					document.documentElement.classList.toggle('dark', dark);
+				};
+				apply();
+				query.addEventListener('change', apply);
+			})();
+		</script>
 	</head>
 	<body>
 		<slot />
-		<script>
-			// Theme toggle
-			const theme = (() => {
-				if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-					return localStorage.getItem('theme');
-				}
-				if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-					return 'dark';
-				}
-				return 'light';
-			})();
-
-			if (theme === 'dark') {
-				document.documentElement.classList.add('dark');
-			} else {
-				document.documentElement.classList.remove('dark');
-			}
-
-			window.localStorage.setItem('theme', theme!);
-		</script>
 	</body>
 </html>
 
