@@ -19,7 +19,7 @@ Astro site whose only npm dependency is Astro. No CSS framework; all styling is 
 
 **Layout:** `src/layouts/Layout.astro` — global HTML shell, meta/OG tags, Google Fonts (Inter), and the theming system (CSS custom properties for light/dark mode, theme init script).
 
-**Theming:** Dark/light mode via `html.dark` class. All colors use `--color-*` CSS custom properties defined in Layout. The init script sits at the end of `<body>` in `Layout.astro`: it applies the `localStorage` `theme` value, else `prefers-color-scheme`, and writes the result back to `localStorage`, so later OS theme changes are not followed. Toggle component: `src/components/ThemeToggle.astro`.
+**Theming:** Dark/light mode via `html.dark` class. All colors use `--color-*` CSS custom properties defined in Layout. An inline script in the `<head>` of `Layout.astro` applies the saved `localStorage` `theme` value, else follows `prefers-color-scheme` live. Only the toggle writes the key. Toggle component: `src/components/ThemeToggle.astro`.
 
 **Pages:** `src/pages/index.astro` (hero, services, about, contact) and `src/pages/privacy.astro` (privacy policy). Each page has its own copy of the header, nav, footer and their scoped CSS, so shared changes must be made in both. Responsive breakpoint at 768px.
 
