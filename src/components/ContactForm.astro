@@ -1,0 +1,148 @@
+---
+---
+
+<form class="contact-form" action="/api/contact" method="post">
+	<label for="cf-name">Name</label>
+	<input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required />
+
+	<label for="cf-email">Email</label>
+	<input id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" required />
+
+	<label for="cf-message">Message</label>
+	<textarea id="cf-message" name="message" rows="6" maxlength="5000" required></textarea>
+
+	<div class="hp" aria-hidden="true">
+		<label for="cf-website">Website</label>
+		<input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+	</div>
+
+	<p class="note">
+		We will email you a copy of your message. See our <a href="/privacy">Privacy Policy</a>.
+	</p>
+	<button type="submit">Send message</button>
+	<p class="status" role="status" aria-live="polite"></p>
+	<noscript>
+		<p class="note">This form needs JavaScript. You can email info@couleslabs.com instead.</p>
+	</noscript>
+</form>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>('.contact-form');
+	const button = form?.querySelector('button');
+	const status = form?.querySelector<HTMLElement>('.status');
+
+	form?.addEventListener('submit', async (event) => {
+		event.preventDefault();
+		if (!button || !status) return;
+
+		button.disabled = true;
+		status.classList.remove('error');
+		status.textContent = 'Sending...';
+
+		try {
+			const body = new URLSearchParams();
+			new FormData(form).forEach((value, key) => body.append(key, String(value)));
+			const response = await fetch(form.action, { method: 'POST', body });
+			const result = await response.json();
+			if (!result.ok) throw new Error(result.error);
+
+			form.reset();
+			status.textContent = result.copySent
+				? 'Thanks, your message was sent. A copy is on its way to you.'
+				: 'Thanks, your message was sent, but we could not email you a copy.';
+		} catch (error) {
+			status.classList.add('error');
+			status.textContent =
+				error instanceof Error && error.message && !(error instanceof TypeError || error instanceof SyntaxError)
+					? error.message
+					: 'Something went wrong. Please email info@couleslabs.com instead.';
+		} finally {
+			button.disabled = false;
+		}
+	});
+</script>
+
+<style>
+	.contact-form {
+		max-width: 560px;
+		margin: 0 auto;
+		display: flex;
+		flex-direction: column;
+		text-align: left;
+	}
+
+	label {
+		font-size: 0.9rem;
+		font-weight: 500;
+		margin-bottom: 0.35rem;
+	}
+
+	input,
+	textarea {
+		font: inherit;
+		color: var(--color-text);
+		background: var(--color-card-bg);
+		border: 1px solid var(--color-border);
+		border-radius: 8px;
+		padding: 0.7rem 0.85rem;
+		margin-bottom: 1.1rem;
+		width: 100%;
+	}
+
+	textarea {
+		resize: vertical;
+	}
+
+	input:focus-visible,
+	textarea:focus-visible,
+	button:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 2px;
+	}
+
+	.hp {
+		position: absolute;
+		left: -10000px;
+	}
+
+	.note {
+		font-size: 0.85rem;
+		color: var(--color-text-secondary);
+		margin-bottom: 1rem;
+	}
+
+	button {
+		align-self: center;
+		font: inherit;
+		font-weight: 500;
+		font-size: 0.95rem;
+		padding: 0.75rem 1.75rem;
+		border: 0;
+		border-radius: 8px;
+		background: var(--color-accent);
+		color: #fff;
+		cursor: pointer;
+	}
+
+	button:hover {
+		background: var(--color-accent-light);
+	}
+
+	button:disabled {
+		opacity: 0.6;
+		cursor: progress;
+	}
+
+	.status {
+		margin-top: 1rem;
+		text-align: center;
+	}
+
+	.status.error {
+		color: #c0392b;
+	}
+
+	:global(html.dark) .status.error {
+		color: #ff8a80;
+	}
+</style>

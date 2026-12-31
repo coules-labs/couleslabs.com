@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
+import ContactForm from '../components/ContactForm.astro';
 
 const title = 'Coules Labs\u00A0– Production Software, Built Directly by the Principal';
 const description =
@@ -236,9 +237,7 @@ const jsonLd = {
 				<p class="contact-text">
 					Tell us what you're trying to ship or modernize. Whether you're a founder with deep domain expertise or a team looking to overhaul a critical platform, we'd be glad to talk through scope, architecture, and fit.
 				</p>
-				<div class="contact-links">
-					<a href="mailto:info@couleslabs.com?subject=Let's%20work%20together" class="btn btn-primary">Email: info@couleslabs.com</a>
-				</div>
+				<ContactForm />
 			</div>
 		</section>
 	</main>
@@ -654,13 +653,6 @@ const jsonLd = {
 		margin: 0 auto 2rem;
 		line-height: 1.7;
 		font-size: 1.05rem;
-	}
-
-	.contact-links {
-		display: flex;
-		gap: 1rem;
-		justify-content: center;
-		flex-wrap: wrap;
 	}
 
 	footer {
