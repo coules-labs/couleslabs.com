@@ -1,9 +1,55 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
+
+const title = 'Coules Labs\u00A0– Production Software, Built Directly by the Principal';
+const description =
+	'Coules Labs is a Seattle AI-native product studio led by Jake Savin, building production software directly with the principal, from zero-to-one products to platform modernization.';
+
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "Organization",
+			"@id": "https://couleslabs.com/#organization",
+			"name": "Coules Labs",
+			"legalName": "Coules Labs LLC",
+			"url": "https://couleslabs.com",
+			"email": "info@couleslabs.com",
+			"logo": "https://couleslabs.com/images/logo-wordmark.png",
+			"description": "Coules Labs is a Seattle AI-native product studio led by Jake Savin, building production software directly with the principal, from zero-to-one products to platform modernization.",
+			"address": {
+				"@type": "PostalAddress",
+				"addressLocality": "Seattle",
+				"addressRegion": "WA",
+				"addressCountry": "US"
+			},
+			"founder": {
+				"@id": "https://couleslabs.com/#jake-savin"
+			}
+		},
+		{
+			"@type": "Person",
+			"@id": "https://couleslabs.com/#jake-savin",
+			"name": "Jake Savin",
+			"url": "https://jakesav.in",
+			"jobTitle": "Founder & Principal",
+			"worksFor": {
+				"@id": "https://couleslabs.com/#organization"
+			},
+			"sameAs": [
+				"https://jakesav.in/portfolio",
+				"https://www.linkedin.com/in/jakesavin",
+				"https://github.com/jsavin"
+			]
+		}
+	]
+};
 ---
 
-<Layout title="Coules Labs — AI-Native Software Development">
+<Layout title={title} description={description}>
+	<script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
 	<header>
 		<nav>
 			<a href="/" class="logo">
@@ -12,6 +58,8 @@ import ThemeToggle from '../components/ThemeToggle.astro';
 			</a>
 			<div class="nav-right">
 				<a href="#services">Services</a>
+				<a href="#work">Work</a>
+				<a href="#engage">How We Engage</a>
 				<a href="#about">About</a>
 				<a href="#contact">Contact</a>
 				<a href="/privacy">Privacy</a>
@@ -24,12 +72,14 @@ import ThemeToggle from '../components/ThemeToggle.astro';
 		<!-- Hero -->
 		<section class="hero">
 			<div class="container">
-				<img src="/images/logo-transparent.png" alt="Coules Labs" class="hero-logo" width="120" height="120" />
+				<img src="/images/logo-transparent.png" alt="Coules Labs" class="hero-logo" width="104" height="104">
 				<h1>Coules Labs</h1>
-				<p class="tagline">AI-Native software development</p>
+				<p class="tagline">Production software, built directly by the principal.</p>
 				<p class="subtitle">
-					We build software with AI at the core:<br/>Hands-on development, systems modernization,
-					and helping organizations unlock the potential of AI-augmented engineering.
+					Coules Labs is a Seattle AI-native product studio founded and led by Jake Savin. With more than three decades shipping software across Amazon, Microsoft, Rover, and startups at all stages, we bring product design, systems architecture, security-by-design, full-stack engineering, cloud infrastructure, and automated QA together in one tight loop, without the handoffs and overhead of a traditional agency.
+				</p>
+				<p class="credibility">
+					<em>Experience shipping high-quality products quickly and at scale, with minimal overhead and fuss!</em>
 				</p>
 				<div class="cta-group">
 					<a href="#contact" class="btn btn-primary">Get in Touch</a>
@@ -37,125 +87,157 @@ import ThemeToggle from '../components/ThemeToggle.astro';
 				</div>
 			</div>
 		</section>
-
 		<!-- Services -->
 		<section id="services" class="services">
 			<div class="container">
 				<h2>What We Do</h2>
-				<div class="card-grid">
+				<div class="card-grid two-col">
 					<div class="card">
 						<div class="card-icon">
-							<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-								<!-- Hammer -->
-								<path d="M15 12l-8.5 8.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L12 9" />
-								<path d="M17.64 15L22 10.64" />
-								<path d="M20.91 11.7l-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91" />
-							</svg>
-							<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-								<!-- Terminal -->
-								<polyline points="4 17 10 11 4 5"></polyline>
-								<line x1="12" y1="19" x2="20" y2="19"></line>
+							<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path> <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 3 0 3 0"></path> <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-3 0-3"></path>
 							</svg>
 						</div>
-						<h3>Custom Development</h3>
+						<h3>Zero-to-One Product Builds</h3>
 						<p>
-							Full-stack software development leveraging AI-augmented workflows.
-							From greenfield applications to modernizing complex legacy systems,
-							we deliver production-grade code with the speed and quality that
-							AI-Native development enables.
+							You know your industry: We turn it into production software. From customer experience and data modeling to full-stack implementation, cloud infrastructure, and automated testing, we take new products from concept to launch in months instead of years, built secure and maintainable from day one.
 						</p>
 					</div>
 					<div class="card">
 						<div class="card-icon">
-							<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-								<!-- Lightbulb -->
-								<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
-								<path d="M9 18h6" />
-								<path d="M10 22h4" />
-							</svg>
-							<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-								<!-- Sparkles -->
-								<path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z" />
-								<path d="M19 13l.75 2.25L22 16l-2.25.75L19 19l-.75-2.25L16 16l2.25-.75L19 13z" />
+							<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <polyline points="23 4 23 10 17 10"></polyline> <polyline points="1 20 1 14 7 14"></polyline> <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
 							</svg>
 						</div>
-						<h3>AI Enablement</h3>
+						<h3>Modernization &amp; Platform Overhauls</h3>
 						<p>
-							Help your engineering teams adopt AI coding tools effectively.
-							We bring hands-on experience coordinating Claude Code, Codex,
-							Gemini, and Cursor on real-world projects — not just demos —
-							with proven practices for quality, security, and maintainability.
-						</p>
-					</div>
-					<div class="card">
-						<div class="card-icon">
-							<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-								<!-- Rocket -->
-								<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
-								<path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
-								<path d="M9 12H4s.55-3.03 2-4c1.62-1.08 3 0 3 0" />
-								<path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-3 0-3" />
-							</svg>
-							<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-								<!-- Compass -->
-								<circle cx="12" cy="12" r="10"></circle>
-								<circle cx="12" cy="12" r="1"></circle>
-								<!-- Needle north (filled) -->
-								<polygon points="12 7 13 10.5 12 12 11 10.5" fill="currentColor" stroke="currentColor" />
-								<!-- Needle south (outline only) -->
-								<polygon points="12 17 13 13.5 12 12 11 13.5" fill="none" stroke-width="0.75" />
-								<!-- Cardinal ticks -->
-								<line x1="12" y1="2" x2="12" y2="4" />
-								<line x1="12" y1="20" x2="12" y2="22" />
-								<line x1="2" y1="12" x2="4" y2="12" />
-								<line x1="20" y1="12" x2="22" y2="12" />
-							</svg>
-						</div>
-						<h3>Product Development</h3>
-						<p>
-							Building our own AI-Native products. From concept to launch,
-							we're applying everything we know about platform architecture,
-							developer experience, and AI-augmented engineering to create
-							tools that matter.
+							Have a working product that has outgrown its architecture, or an inherited codebase holding the business back? We step in, redesign the experience, untangle the stack, and ship a modern, well-tested platform without halting your business.
 						</p>
 					</div>
 				</div>
 			</div>
 		</section>
-
+		<!-- Why -->
+		<section id="why" class="why">
+			<div class="container">
+				<h2>Why Coules Labs</h2>
+				<div class="prose">
+					<blockquote class="founder-quote">
+						<p>&ldquo;I've worked inside top-tier agencies and technology companies alongside <em>brilliant</em> engineers. Even with the best talent, the traditional model burns time and money on layers: You meet senior leaders during a pitch, then work gets translated through managers, PMs, designers, and rotating developers.&rdquo;</p>
+						<cite>&ndash;Jake Savin</cite>
+					</blockquote>
+					<p>
+						At Coules Labs, <em>there is no translation layer.</em> The principal who designs the experience and scopes the architecture is the one shipping the code, backed by custom AI harnesses and lean QA partnerships. You get the output of a full product engineering team, eliminating the usual management and coordination overhead in favor of direct, single-threaded execution.
+					</p>
+				</div>
+			</div>
+		</section>
+		<!-- Selected Work -->
+		<section id="work" class="work">
+			<div class="container">
+				<h2>Selected Work</h2>
+				<ol class="work-list">
+					<li class="work-item">
+						<h3>ThreadFlow <span class="h3-note">(Pre-Launch Beta)</span>&nbsp;&ndash; End-to-End B2B2B Commerce Platform</h3>
+						<p>
+							Architect, product designer, and lead developer on a pre-launch B2B2B platform spanning full-stack web, API, and cloud architecture, from storefront through suppliers to order delivery.
+						</p>
+					</li>
+					<li class="work-item">
+						<h3>Amazon Music&nbsp;&ndash; Cross-Platform Voice &amp; Maestro GenAI Launch</h3>
+						<p>
+							Built and led the cross-platform voice team, partnering with the principal engineer on architecture and serving as the main technical POC between <strong>Amazon, Apple, and Google</strong> on Siri and Google Assistant integrations. Also helped ship <strong>Maestro</strong>, Amazon Music's first <strong>GenAI-integrated</strong> feature.
+						</p>
+					</li>
+					<li class="work-item">
+						<h3>Flagship Consumer Apps <span class="h3-note">(Microsoft, L4 Digital &amp; Black Pixel)</span>
+						</h3>
+						<p>
+							Direct product and technical program leadership across high-scale web, desktop, and mobile launches including <strong>Windows Live Messenger</strong> and <strong>Windows Live Mail</strong> at Microsoft, plus <strong>SlingTV</strong> (shared web UI across smart TVs, Windows, and Xbox), <strong>WBEZ</strong> (iOS, Android, website, and CMS), <strong>Microsoft Groove Music</strong> (iOS &amp; Android), and <strong>Starbucks</strong> (iOS &amp; Android).
+						</p>
+					</li>
+					<li class="work-item">
+						<h3>UserLand Frontier&nbsp;&ndash; Bringing a Pioneering Open-Web Platform Back to Life <span class="h3-note">(Open Source)</span>
+						</h3>
+						<p>
+							UserLand Software was arguably the most important early web company behind blogging, RSS feeds, and podcasting, and Frontier was the platform that powered Manila and Radio UserLand, built around the idea that individuals should own their own voices and publishing tools. For two decades, modernizing half a million lines of 1990's C code was out of reach for a single builder; today, <a href="https://github.com/jsavin/Frontier">
+								<svg class="gh-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" style="display:inline-block;vertical-align:-0.15em;margin-right:0.3em;fill:currentColor;"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+								</svg>Open-source Frontier</a> is bringing it back for modern systems with security-by-design and thousands of automated tests.
+						</p>
+					</li>
+				</ol>
+			</div>
+		</section>
+		<!-- How We Engage -->
+		<section id="engage" class="engage">
+			<div class="container">
+				<h2>How We Engage</h2>
+				<div class="card-grid three-col">
+					<div class="card engage-card">
+						<img src="/images/engage-discovery.jpg" alt="Abstract architectural diagram of connected forms and nodes, representing a discovery and architecture sprint" width="1280" height="720" loading="lazy">
+						<div class="engage-body">
+							<h3>Discovery &amp; Architecture Sprint</h3>
+							<p>
+								A focused upfront engagement to map the domain, design the customer experience, and lock in a pragmatic technical architecture before committing to a full build.
+							</p>
+						</div>
+					</div>
+					<div class="card engage-card">
+						<img src="/images/engage-retainer.jpg" alt="Abstract flowing lines and rising forms, representing an ongoing monthly studio retainer" width="1280" height="720" loading="lazy">
+						<div class="engage-body">
+							<h3>Monthly Studio Retainer</h3>
+							<p>
+								Ongoing principal-led product design, full-stack engineering, and QA execution for teams shipping continuously.
+							</p>
+						</div>
+					</div>
+					<div class="card engage-card">
+						<img src="/images/engage-milestones.jpg" alt="Abstract sequence of geometric structures progressing toward a finished form, representing fixed-scope milestone builds" width="1280" height="720" loading="lazy">
+						<div class="engage-body">
+							<h3>Phased Milestone Builds</h3>
+							<p>
+								Focused delivery phases for greenfield MVPs, major subsystems, or targeted platform modernizations, structured around concrete checkpoints so priorities can adapt as we learn.
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
 		<!-- About -->
 		<section id="about" class="about">
 			<div class="container">
 				<h2>About</h2>
 				<div class="about-content">
 					<p>
-						Coules Labs is a Seattle-based software studio founded by
-						<strong>Jake Savin</strong>, a veteran technical leader who has
-						shipped products to hundreds of millions of users
-						with companies like Amazon, Microsoft, Sony, SlingTV,
-						ESPN, Starbucks, The New York Times, and NPR. We build software the AI-Native way
-						and help engineering organizations do the same.
+						Coules Labs is founded and led by <strong>Jake Savin</strong> in Seattle, WA. For more than three decades, Jake has designed, architected, and shipped software across every layer of the stack, with security-by-design built in from the start:
 					</p>
-					<p>
-						Our work is grounded in three decades of shipping products at scale:
-						platform architecture, distributed systems, GenAI,
-						cross-functional delivery, and strategic technical partnerships.
-					</p>
+					<ul class="about-list">
+						<li>
+							<strong>Consumer product craft:</strong> Shipped flagship apps and platforms across web, desktop, and mobile for <strong>Amazon Music, Windows Live Messenger, Windows Live Mail, Rover, SlingTV, WBEZ, Microsoft Groove Music, and Starbucks</strong>.
+						</li>
+						<li>
+							<strong>Scale &amp; cross-company execution:</strong> Product and technical leadership at <strong>Microsoft</strong> (Windows Live Messenger, Mail, and shared platform components), <strong>Rover</strong> (pre-IPO API and architecture), and <strong>Amazon Music</strong> (built and led the cross-platform voice team across Amazon, Apple, and Google, and helped launch Maestro).
+						</li>
+						<li>
+							<strong>Web architecture &amp; interoperability:</strong> Lead developer on <strong>Radio UserLand</strong> and <strong>Manila</strong> at UserLand Software, co-author of <em>A Busy Developer's Guide to SOAP 1.1</em>, and driver of an early <strong>SOAP interoperability</strong> effort with engineers from <strong>Microsoft, IBM, HP, Compaq, DevelopMentor</strong>, and open-source teams.
+						</li>
+					</ul>
+					<div class="lab">
+						<h3>From the Lab</h3>
+						<p>
+							Alongside client work, Coules Labs builds and experiments with its own AI-native tools and open-source projects. You can also read Jake's writing and full portfolio on <a href="https://jakesav.in/portfolio">his blog</a>.
+						</p>
+					</div>
 				</div>
 			</div>
 		</section>
-
 		<!-- Contact -->
 		<section id="contact" class="contact">
 			<div class="container">
 				<h2>Get in Touch</h2>
 				<p class="contact-text">
-					Interested in working together? Whether you need development help,
-					want to bring AI-Native practices to your team, or just want to connect —
-					we'd love to hear from you!
+					Tell us what you're trying to ship or modernize. Whether you're a founder with deep domain expertise or a team looking to overhaul a critical platform, we'd be glad to talk through scope, architecture, and fit.
 				</p>
 				<div class="contact-links">
-					<a href="mailto:info@couleslabs.com?subject=Let's%20work%20together" class="btn btn-primary">info@couleslabs.com</a>
+					<a href="mailto:info@couleslabs.com?subject=Let's%20work%20together" class="btn btn-primary">Email: info@couleslabs.com</a>
 				</div>
 			</div>
 		</section>
@@ -179,23 +261,21 @@ import ThemeToggle from '../components/ThemeToggle.astro';
 </Layout>
 
 <style>
-	/* Header & Nav */
 	header {
 		position: fixed;
 		top: 0;
 		left: 0;
 		right: 0;
 		z-index: 100;
-		background: var(--color-bg);
 		border-bottom: 1px solid var(--color-border);
 		backdrop-filter: blur(12px);
-		background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+		background: color-mix(in srgb,var(--color-bg) 85%,transparent);
 	}
 
 	nav {
 		max-width: 1100px;
 		margin: 0 auto;
-		padding: 0.75rem 1.5rem;
+		padding: .75rem 1.5rem;
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
@@ -204,7 +284,7 @@ import ThemeToggle from '../components/ThemeToggle.astro';
 	.logo {
 		display: flex;
 		align-items: center;
-		gap: 0.6rem;
+		gap: .6rem;
 		text-decoration: none;
 		color: inherit;
 	}
@@ -226,58 +306,71 @@ import ThemeToggle from '../components/ThemeToggle.astro';
 	.nav-right {
 		display: flex;
 		align-items: center;
-		gap: 1.5rem;
+		gap: 1.35rem;
 	}
 
 	.nav-right a {
-		font-size: 0.9rem;
+		font-size: .9rem;
 		font-weight: 500;
 		color: var(--color-text-secondary);
-		transition: color 0.2s ease;
+		transition: color .2s ease;
+		white-space: nowrap;
 	}
 
 	.nav-right a:hover {
 		color: var(--color-accent);
 	}
 
-	/* Container */
 	.container {
 		max-width: 1100px;
 		margin: 0 auto;
 		padding: 0 1.5rem;
 	}
 
-	/* Hero */
+	section[id] {
+		scroll-margin-top: 4.5rem;
+	}
+
 	.hero {
-		padding: 10rem 0 6rem;
+		padding: 9rem 0 5.5rem;
 		text-align: center;
 	}
 
 	.hero-logo {
-		margin-bottom: 1.5rem;
+		margin-bottom: 1.25rem;
 		border-radius: 16px;
 	}
 
 	h1 {
 		font-size: 3rem;
 		font-weight: 700;
-		margin-bottom: 0.5rem;
-		letter-spacing: -0.02em;
+		margin-bottom: .65rem;
+		letter-spacing: -.02em;
 	}
 
 	.tagline {
-		font-size: 1.25rem;
+		font-size: 1.45rem;
 		color: var(--color-accent);
 		font-weight: 500;
 		margin-bottom: 1.5rem;
+		letter-spacing: -.01em;
+		line-height: 1.35;
 	}
 
 	.subtitle {
 		font-size: 1.1rem;
 		color: var(--color-text-secondary);
-		max-width: 560px;
-		margin: 0 auto 2.5rem;
-		line-height: 1.7;
+		max-width: 760px;
+		margin: 0 auto 1.25rem;
+		line-height: 1.75;
+	}
+
+	.credibility {
+		font-size: .98rem;
+		color: var(--color-text-secondary);
+		max-width: 720px;
+		margin: 0 auto 2.25rem;
+		line-height: 1.6;
 	}
 
 	.cta-group {
@@ -287,14 +380,13 @@ import ThemeToggle from '../components/ThemeToggle.astro';
 		flex-wrap: wrap;
 	}
 
-	/* Buttons */
 	.btn {
 		display: inline-block;
-		padding: 0.75rem 1.75rem;
+		padding: .75rem 1.75rem;
 		border-radius: 8px;
 		font-weight: 500;
-		font-size: 0.95rem;
-		transition: all 0.2s ease;
+		font-size: .95rem;
+		transition: all .2s ease;
 	}
 
 	.btn-primary {
@@ -317,24 +409,30 @@ import ThemeToggle from '../components/ThemeToggle.astro';
 		color: var(--color-accent);
 	}
 
-	/* Services */
+	h2 {
+		font-size: 2rem;
+		font-weight: 700;
+		text-align: center;
+		margin-bottom: 2.75rem;
+		letter-spacing: -.01em;
+	}
+
 	.services {
 		padding: 5rem 0;
 		background: var(--color-bg-secondary);
 	}
 
-	h2 {
-		font-size: 2rem;
-		font-weight: 700;
-		text-align: center;
-		margin-bottom: 3rem;
-		letter-spacing: -0.01em;
-	}
-
 	.card-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 		gap: 1.5rem;
+	}
+
+	.two-col {
+		grid-template-columns: repeat(2,minmax(0,1fr));
+	}
+
+	.three-col {
+		grid-template-columns: repeat(3,minmax(0,1fr));
 	}
 
 	.card {
@@ -342,7 +440,7 @@ import ThemeToggle from '../components/ThemeToggle.astro';
 		border: 1px solid var(--color-border);
 		border-radius: 12px;
 		padding: 2rem;
-		transition: border-color 0.2s ease, box-shadow 0.2s ease;
+		transition: border-color .2s ease,box-shadow .2s ease;
 	}
 
 	.card:hover {
@@ -355,28 +453,155 @@ import ThemeToggle from '../components/ThemeToggle.astro';
 		margin-bottom: 1rem;
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
+		gap: .5rem;
 	}
 
 	.card h3 {
 		font-size: 1.2rem;
 		font-weight: 600;
-		margin-bottom: 0.75rem;
+		margin-bottom: .75rem;
 	}
 
 	.card p {
 		color: var(--color-text-secondary);
 		line-height: 1.7;
-		font-size: 0.95rem;
+		font-size: .98rem;
 	}
 
-	/* About */
-	.about {
+	.why {
 		padding: 5rem 0;
 	}
 
+	.prose {
+		max-width: 740px;
+		margin: 0 auto;
+	}
+
+	.prose p {
+		color: var(--color-text-secondary);
+		line-height: 1.8;
+		margin-bottom: 1.25rem;
+		font-size: 1.05rem;
+	}
+
+	.prose p:last-child {
+		margin-bottom: 0;
+	}
+
+	.work {
+		padding: 5rem 0;
+		background: var(--color-bg-secondary);
+	}
+
+	.work-list {
+		list-style: none;
+		display: grid;
+		gap: 1.25rem;
+		max-width: 900px;
+		margin: 0 auto;
+	}
+
+	.work-item {
+		background: var(--color-card-bg);
+		border: 1px solid var(--color-border);
+		border-radius: 12px;
+		padding: 1.75rem 2rem 1.85rem;
+	}
+
+	.work-item h3 {
+		font-size: 1.2rem;
+		font-weight: 600;
+		margin-bottom: .65rem;
+		line-height: 1.4;
+		letter-spacing: -.01em;
+	}
+
+	.h3-note {
+		font-weight: 500;
+		color: var(--color-text-secondary);
+	}
+
+	.work-item p {
+		color: var(--color-text-secondary);
+		line-height: 1.75;
+		font-size: .98rem;
+	}
+
+	.work-item strong, .about-content strong {
+		color: var(--color-text);
+		font-weight: 600;
+	}
+
+	.engage {
+		padding: 5rem 0;
+	}
+
+	.engage-card {
+		padding: 0;
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.engage-card img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	:global(html.dark) .engage-card img {
+		filter: brightness(.85) contrast(1.05);
+	}
+
+	.founder-quote {
+		margin: 0 0 1.5rem;
+		padding: 1.25rem 1.5rem;
+		border-left: 3px solid var(--color-accent);
+		border-radius: 0 8px 8px 0;
+	}
+
+	.founder-quote p {
+		margin: 0 0 0.75rem;
+		font-style: italic;
+	}
+
+	.founder-quote p em {
+		font-style: italic;
+		font-weight: 600;
+		color: var(--color-text);
+	}
+
+	.founder-quote cite {
+		display: block;
+		font-style: normal;
+		font-weight: 600;
+		font-size: 0.9375rem;
+		color: var(--color-text-secondary);
+	}
+
+	.engage-body {
+		padding: 1.5rem 1.75rem 1.85rem;
+	}
+
+	.prose em {
+		font-style: italic;
+	}
+
+	.prose strong {
+		color: var(--color-text);
+		font-weight: 700;
+	}
+
+	.about {
+		padding: 5rem 0;
+		background: var(--color-bg-secondary);
+	}
+
 	.about-content {
-		max-width: 720px;
+		max-width: 760px;
 		margin: 0 auto;
 	}
 
@@ -387,36 +612,45 @@ import ThemeToggle from '../components/ThemeToggle.astro';
 		font-size: 1rem;
 	}
 
-	.about-content strong {
-		color: var(--color-text);
+	.about-list {
+		list-style: none;
+		display: grid;
+		gap: 1rem;
+		margin: 0 0 2rem;
 	}
 
-	.credentials {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-		margin-top: 2rem;
-	}
-
-	.credential {
-		padding: 0.4rem 1rem;
-		border: 1px solid var(--color-border);
-		border-radius: 20px;
-		font-size: 0.85rem;
+	.about-list li {
 		color: var(--color-text-secondary);
-		font-weight: 500;
+		line-height: 1.75;
+		padding: 1rem 1.15rem 1rem 1.25rem;
+		background: var(--color-card-bg);
+		border: 1px solid var(--color-border);
+		border-left: 3px solid var(--color-accent);
+		border-radius: 8px;
 	}
 
-	/* Contact */
+	.lab {
+		padding-top: .5rem;
+	}
+
+	.lab h3 {
+		font-size: 1.2rem;
+		font-weight: 600;
+		margin-bottom: .6rem;
+	}
+
+	.lab p {
+		margin-bottom: 0;
+	}
+
 	.contact {
 		padding: 5rem 0;
-		background: var(--color-bg-secondary);
 		text-align: center;
 	}
 
 	.contact-text {
 		color: var(--color-text-secondary);
-		max-width: 560px;
+		max-width: 640px;
 		margin: 0 auto 2rem;
 		line-height: 1.7;
 		font-size: 1.05rem;
@@ -429,7 +663,6 @@ import ThemeToggle from '../components/ThemeToggle.astro';
 		flex-wrap: wrap;
 	}
 
-	/* Footer */
 	footer {
 		padding: 2rem 0;
 		text-align: center;
@@ -443,44 +676,64 @@ import ThemeToggle from '../components/ThemeToggle.astro';
 	}
 
 	.privacy h3 {
-		font-size: 0.95rem;
+		font-size: .95rem;
 		font-weight: 600;
-		margin-bottom: 0.5rem;
+		margin-bottom: .5rem;
 		color: var(--color-text-secondary);
 	}
 
 	.privacy p {
-		font-size: 0.8rem;
+		font-size: .8rem;
 		color: var(--color-text-secondary);
 		line-height: 1.6;
-		opacity: 0.8;
+		opacity: .8;
 	}
 
 	.copyright {
 		color: var(--color-text-secondary);
-		font-size: 0.85rem;
+		font-size: .85rem;
 	}
 
-	/* Responsive */
-	@media (max-width: 768px) {
+	@media(max-width:900px) {
+		.three-col {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media(max-width:768px) {
 		h1 {
 			font-size: 2.25rem;
 		}
-
-		.hero {
-			padding: 8rem 0 4rem;
+		.tagline {
+			font-size: 1.25rem;
 		}
-
+		.hero {
+			padding: 7.5rem 0 3.75rem;
+		}
+		.nav-right {
+			gap: .75rem;
+		}
 		.nav-right a {
 			display: none;
 		}
-
-		.card-grid {
+		.two-col, .three-col {
 			grid-template-columns: 1fr;
 		}
-
-		.services, .about, .contact {
+		.services, .why, .work, .engage, .about, .contact {
 			padding: 3.5rem 0;
+		}
+		.work-item, .card {
+			padding: 1.4rem 1.25rem;
+		}
+		.engage-card {
+			padding: 0;
+		}
+		.engage-body {
+			padding: 1.25rem 1.25rem 1.4rem;
+		}
+		h2 {
+			font-size: 1.7rem;
+			margin-bottom: 2rem;
 		}
 	}
 </style>
