@@ -93,6 +93,12 @@ test('rejects an oversized or unreadable body', async () => {
 	assert.equal((await handleContact(junk, '1.1.1.1', deps)).status, 400);
 });
 
+test('accepts a full-length message in a non-Latin script', async () => {
+	const { deps } = setup();
+	const res = await handleContact(request({ ...good, message: '\u6f22'.repeat(5000) }), '1.1.1.1', deps);
+	assert.equal(res.status, 200);
+});
+
 test('limits repeat submissions from one address', async () => {
 	const { deps } = setup();
 	const statuses = [];

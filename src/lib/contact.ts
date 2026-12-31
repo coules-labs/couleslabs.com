@@ -15,7 +15,7 @@ export interface ContactDeps {
 	limiter: (key: string) => boolean;
 }
 
-export const LIMITS = { name: 100, email: 254, message: 5000, body: 32_000 };
+export const LIMITS = { name: 100, email: 254, message: 5000, body: 64_000 };
 
 // One plain address only: no display names, lists or line breaks.
 const EMAIL = /^[^\s@<>(),;:"\\[\]]+@[^\s@<>(),;:"\\[\]]+\.[^\s@<>(),;:"\\[\]]{2,}$/;
